@@ -2,7 +2,27 @@
 
 My solution for the Hack4Hack "ML Super Over" challenge. For each ball bowled in overs 16 to 20 of a T20 match, it predicts the outcome: `dot`, `single`, `double`, `four`, `six`, `wicket` or `extra`. Submissions are scored by macro-F1 over these 7 classes.
 
-## How to run (Windows PowerShell)
+## Final upload
+
+Final upload = 75% generator (`mso/`) + 25% `solution.py` probabilities with the test-sampling correction, decoded with a soft-count macro-F1 rule. The uploaded file is `mso/submission_generator_blend.csv`.
+
+### Reproduce from scratch (Windows PowerShell)
+
+```powershell
+python -m pip install -r requirements.txt
+$env:DATA = "ml-super-over-dataset"
+python solution.py                      # about 45-50 min, writes test_probabilities.npy
+cd mso
+python reproduce_fresh.py ..\ml-super-over-dataset ..\test_probabilities.npy   # about 1 min, writes submission_repro.csv
+```
+
+Tested: 99.97% label agreement with the uploaded file on the original probabilities, and 99.67% with a completely fresh `solution.py` run on another machine. See `mso/README.md` and `mso/Validation_Audit.md` for details of the generator.
+
+## Earlier pipeline (0.4545)
+
+The notes below describe the earlier `solution.py` + `postprocess.py` pipeline that scored 0.4545. `solution.py` is still the first step of the final upload.
+
+### How to run (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -10,7 +30,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 $env:DATA = "ml-super-over-dataset"   # folder containing train.csv, test.csv, players.csv, venues.csv
 python solution.py                    # writes test_probabilities.npy and submission.csv (about 45-50 min)
-python postprocess.py                 # writes submission_pp.csv, the final upload (about 3-5 min)
+python postprocess.py                 # writes submission_pp.csv, the 0.4545 upload (about 3-5 min)
 python solution.py --validate         # honest check on the 2025 season (about 1.5-2 hours)
 ```
 
@@ -20,7 +40,7 @@ Notes:
 - If the folder path contains a space, use `python -m pip` instead of `pip`.
 - If Windows says "An Application Control policy has blocked this file" when importing torch, use torch==2.6.0, which avoids this and is already pinned in `requirements.txt`. Google Colab also works.
 
-## Approach
+### Approach
 
 1. **Match situation:** each ball becomes numbers such as the required run rate, how well set the batter is, the over so far and the boundary size.
 2. **Rebuilding earlier balls:** `this_over` lists the earlier balls of the over. Walking backwards through it rebuilds who faced each one and what happened. This recovers about 77,000 known balls from 2026, including players new that season. Each test row comes from a different match, so this never reveals a test answer.
