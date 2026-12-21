@@ -7,7 +7,7 @@ My solution for the Hack4Hack "ML Super Over" challenge. For each ball bowled in
 | File | Public score | What it is | Exact reproduction (PowerShell) |
 |---|---|---|---|
 | `submission_pp.csv` (stored copy: `mso/baseline/submission_pp.csv`) | 0.4545 | `solution.py` blend + test-sampling correction (`postprocess.py`) | From the repo root: `$env:DATA = "ml-super-over-dataset"; python solution.py; python postprocess.py` writes `submission_pp.csv` (about 50 min). |
-| `mso/submission_generator_blend.csv` | 0.4620 | 75% generator + 25% corrected `solution.py` probabilities, soft-count macro-F1 rule | `cd mso; python rebuild_test.py ..\ml-super-over-dataset` (about 1 min). It checks the SHA-256 and byte equality with the stored file. |
+| `mso/submission_generator_blend.csv` | 0.4620 | 75% generator + 25% corrected `solution.py` probabilities, soft-count macro-F1 rule | Exact: `cd mso; python rebuild_test.py ..\ml-super-over-dataset` (about 1 min). It checks the SHA-256 and byte equality with the stored file.<br>From scratch: `$env:DATA = "ml-super-over-dataset"; python solution.py` from the repo root (writes `test_probabilities.npy`, about 50 min), then `cd mso; python reproduce_fresh.py ..\ml-super-over-dataset ..\test_probabilities.npy` (writes `submission_repro.csv`). A fresh run gives about 99.7% label agreement with the uploaded file, because neural-network training varies slightly by machine. |
 | `mso/submission_full_candidate.csv` | 0.4620 | The 0.4620 blend + same-batter update + five-fielder trend | `cd mso; python full_candidate.py ..\ml-super-over-dataset` (about 2 min on the first run, which builds `mso/exp_cache/`). It writes the file in place. |
 
 Notes:
