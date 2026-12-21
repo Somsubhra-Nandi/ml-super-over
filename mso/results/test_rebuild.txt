@@ -1,0 +1,3 @@
+{'matched': 30000, 'identical_bytes': True, 'sha256': '303af9f227a80db5d0ba8ac9670b356552d40aa70379e784036d99aec9c18cc0', 'label_order': ['dot', 'single', 'double', 'four', 'six', 'wicket', 'extra']}
+Max absolute difference from frozen candidate 0.0
+30000 labels verified 82d123d878cfe61cb147ad92dcdd388257345bfc5e4e262baf331863890a01c8

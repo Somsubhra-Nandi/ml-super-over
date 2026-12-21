@@ -1,0 +1,8 @@
+{'matched': 30000, 'identical_bytes': True, 'sha256': '303af9f227a80db5d0ba8ac9670b356552d40aa70379e784036d99aec9c18cc0', 'label_order': ['dot', 'single', 'double', 'four', 'six', 'wicket', 'extra']}
+Validation [('raw', 0.448494), ('reference', 0.449693), ('reference_soft', 0.44975), ('blend_multiplier', 0.453373), ('candidate', 0.454798), ('reference_adjusted_equal_weight_decisions', 0.450179), ('candidate_equal_weight_decisions', 0.454271)]
+Candidate submission_generator_blend.csv 82d123d878cfe61cb147ad92dcdd388257345bfc5e4e262baf331863890a01c8 [9144, 7881, 2255, 3224, 3175, 3070, 1251] changes 2989
+Sampler, prior, scorecard and prefix tests passed on 53508 events.
+Sampler, prior, scorecard and prefix tests passed on 53727 events.
+2024 64066 ['prefix', 'half_previous', 'generator', 'fixed_field_profile', 'sparse_generator', 'one_per_over']
+2025 64328 ['prefix', 'half_previous', 'generator', 'fixed_field_profile', 'sparse_generator', 'one_per_over', 'reference_raw', 'reference_adjusted', 'candidate', 'sparse_reference_raw']
+2026 30000 ['reference_raw', 'reference_adjusted', 'generator', 'generator_unadjusted', 'candidate']
