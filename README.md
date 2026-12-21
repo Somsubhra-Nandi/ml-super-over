@@ -9,9 +9,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 $env:DATA = "ml-super-over-dataset"   # folder containing train.csv, test.csv, players.csv, venues.csv
-python solution.py                    # writes submission.csv, takes about 45-50 minutes on a laptop CPU
+python solution.py                    # writes test_probabilities.npy and submission.csv (about 45-50 min)
+python postprocess.py                 # writes submission_pp.csv, the final upload (about 3-5 min)
 python solution.py --validate         # honest check on the 2025 season (about 1.5-2 hours)
 ```
+
+`postprocess.py`: the test file samples one ball per innings with every innings equally likely, which over-represents wickets, so `postprocess.py` learns a per-class correction from the training data (each row weighted by 1 / balls in its innings) and applies it before the macro-F1 class weights are tuned.
 
 Notes:
 - If the folder path contains a space, use `python -m pip` instead of `pip`.
