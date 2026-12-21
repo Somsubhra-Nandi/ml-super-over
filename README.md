@@ -1,14 +1,32 @@
 # ML Super Over
 
+## Final selected submission
+
+The leaderboard selected `mso/submission_generator_blend.csv` (public 0.4620) as our final entry.
+
+Reproduce it quickly, from the stored arrays:
+
+```powershell
+cd mso; python rebuild_test.py ..\ml-super-over-dataset
+```
+
+Reproduce it from scratch:
+
+```powershell
+$env:DATA = "ml-super-over-dataset"; python solution.py      # repo root, ~50 min, writes test_probabilities.npy
+cd mso; python reproduce_fresh.py ..\ml-super-over-dataset ..\test_probabilities.npy   # ~99.7% label agreement
+```
+
 My solution for the Hack4Hack "ML Super Over" challenge. For each ball bowled in overs 16 to 20 of a T20 match, it predicts the outcome: `dot`, `single`, `double`, `four`, `six`, `wicket` or `extra`. Submissions are scored by macro-F1 over these 7 classes.
 
 ## Uploads
 
-| File | Public score | What it is | Exact reproduction (PowerShell) |
-|---|---|---|---|
-| `submission_pp.csv` (stored copy: `mso/baseline/submission_pp.csv`) | 0.4545 | `solution.py` blend + test-sampling correction (`postprocess.py`) | From the repo root: `$env:DATA = "ml-super-over-dataset"; python solution.py; python postprocess.py` writes `submission_pp.csv` (about 50 min). |
-| `mso/submission_generator_blend.csv` | 0.4620 | 75% generator + 25% corrected `solution.py` probabilities, soft-count macro-F1 rule | Exact: `cd mso; python rebuild_test.py ..\ml-super-over-dataset` (about 1 min). It checks the SHA-256 and byte equality with the stored file.<br>From scratch: `$env:DATA = "ml-super-over-dataset"; python solution.py` from the repo root (writes `test_probabilities.npy`, about 50 min), then `cd mso; python reproduce_fresh.py ..\ml-super-over-dataset ..\test_probabilities.npy` (writes `submission_repro.csv`). A fresh run gives about 99.7% label agreement with the uploaded file, because neural-network training varies slightly by machine. |
-| `mso/submission_full_candidate.csv` | 0.4620 | The 0.4620 blend + same-batter update + five-fielder trend | `cd mso; python full_candidate.py ..\ml-super-over-dataset` (about 2 min on the first run, which builds `mso/exp_cache/`). It writes the file in place. |
+| File | Public score | Status | What it is | Exact reproduction (PowerShell) |
+|---|---|---|---|---|
+| `submission_pp.csv` (stored copy: `mso/baseline/submission_pp.csv`) | 0.4545 | uploaded | `solution.py` blend + test-sampling correction (`postprocess.py`) | From the repo root: `$env:DATA = "ml-super-over-dataset"; python solution.py; python postprocess.py` writes `submission_pp.csv` (about 50 min). |
+| `mso/submission_generator_blend.csv` | 0.4620 | **final selected entry** | 75% generator + 25% corrected `solution.py` probabilities, soft-count macro-F1 rule | Exact: `cd mso; python rebuild_test.py ..\ml-super-over-dataset` (about 1 min). It checks the SHA-256 and byte equality with the stored file.<br>From scratch: `$env:DATA = "ml-super-over-dataset"; python solution.py` from the repo root (writes `test_probabilities.npy`, about 50 min), then `cd mso; python reproduce_fresh.py ..\ml-super-over-dataset ..\test_probabilities.npy` (writes `submission_repro.csv`). A fresh run gives about 99.7% label agreement with the uploaded file, because neural-network training varies slightly by machine. |
+| `mso/submission_full_candidate.csv` | 0.4620 | uploaded, not selected | The 0.4620 blend + same-batter update + five-fielder trend | `cd mso; python full_candidate.py ..\ml-super-over-dataset` (about 2 min on the first run, which builds `mso/exp_cache/`). It writes the file in place. |
+| Astra's upload | 0.4605 | uploaded, not selected (code not included) | Upload by Astra | Not reproducible from this repo: the code is not included. |
 
 Notes:
 - Tested on a clean clone: the second and third commands reproduce the uploaded files byte for byte. `postprocess.py` reproduces `submission_pp.csv` byte for byte when it is given the original probabilities (`$env:PROBS = "<path to original test_probabilities.npy>"`). A fresh `solution.py` run gives slightly different probabilities, because neural-network training differs between machines.
